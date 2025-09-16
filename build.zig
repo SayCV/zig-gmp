@@ -327,6 +327,20 @@ pub fn build(b: *std.Build) !void {
             } },
             else => @panic("TODO"),
         } },
+        .windows => .{ "windows", switch (target.result.cpu.arch) {
+            .x86_64 => .{ "x86_64", &.{
+                "add_n_add.s",        "add_n_sub.s",
+                "addlsh1_n_add.s",    "addlsh1_n_rsb.s",
+                "addlsh2_n_add.s",    "addlsh2_n_rsb.s",
+                "invert_limb.s",      "invert_limb_table.s",
+                "addlsh_n_add.s",     "addlsh_n_rsb.s",
+                "rsh1add_n_add.s",    "rsh1add_n_sub.s",
+                "mul_1.s",            "mul_2.s",
+                "mode1o.s",           "sublsh1_n.s",
+                "sqr_diag_addlsh1.s",
+            } },
+            else => @panic("TODO"),
+        } },
         else => @panic("TODO"),
     };
 
@@ -663,19 +677,19 @@ fn makeConfigHeader(
 
         .HAVE_INTPTR_T = 1,
         .HAVE_INTTYPES_H = 1,
-        .HAVE_INVENT_H = 1,
-        .HAVE_LANGINFO_H = 1,
+        .HAVE_INVENT_H = has(t.os.tag != .windows),
+        .HAVE_LANGINFO_H = has(t.os.tag != .windows),
         .HAVE_LIMB_BIG_ENDIAN = 1,
         .HAVE_LIMB_LITTLE_ENDIAN = 1,
         .HAVE_LOCALECONV = 1,
         .HAVE_LOCALE_H = 1,
         .HAVE_LONG_DOUBLE = 1,
         .HAVE_LONG_LONG = 1,
-        .HAVE_MACHINE_HAL_SYSINFO_H = 1,
+        .HAVE_MACHINE_HAL_SYSINFO_H = has(t.os.tag != .windows),
         .HAVE_MEMORY_H = 1,
         .HAVE_MEMSET = 1,
-        .HAVE_MMAP = 1,
-        .HAVE_MPROTECT = 1,
+        .HAVE_MMAP = has(t.os.tag != .windows),
+        .HAVE_MPROTECT = has(t.os.tag != .windows),
 
         .AC_APPLE_UNIVERSAL_BUILD = null,
         .GMP_MPARAM_H_SUGGEST = null,
@@ -729,23 +743,23 @@ fn makeConfigHeader(
         .HAVE_HOST_CPU_s390_z9 = null,
 
         .HAVE_INTMAX_T = 1,
-        .HAVE_NL_LANGINFO = 1,
-        .HAVE_NL_TYPES_H = 1,
+        .HAVE_NL_LANGINFO = has(t.os.tag != .windows),
+        .HAVE_NL_TYPES_H = has(t.os.tag != .windows),
         .HAVE_OBSTACK_VPRINTF = null,
         .HAVE_POPEN = 1,
-        .HAVE_PROCESSOR_INFO = 1,
+        .HAVE_PROCESSOR_INFO = has(t.os.tag != .windows),
         .HAVE_PSP_ITICKSPERCLKTICK = null,
         .HAVE_PSTAT_GETPROCESSOR = null,
         .HAVE_PTRDIFF_T = 1,
-        .HAVE_QUAD_T = 1,
+        .HAVE_QUAD_T = has(t.os.tag != .windows),
         .HAVE_RAISE = 1,
         .HAVE_READ_REAL_TIME = null,
-        .HAVE_SIGACTION = 1,
-        .HAVE_SIGALTSTACK = 1,
-        .HAVE_SIGSTACK = 1,
+        .HAVE_SIGACTION = has(t.os.tag != .windows),
+        .HAVE_SIGALTSTACK = has(t.os.tag != .windows),
+        .HAVE_SIGSTACK = has(t.os.tag != .windows),
         .HAVE_SPEED_CYCLECOUNTER = null,
         .HAVE_SSTREAM = null,
-        .HAVE_STACK_T = 1,
+        .HAVE_STACK_T = has(t.os.tag != .windows),
         .HAVE_STDINT_H = 1,
         .HAVE_STDLIB_H = 1,
         .HAVE_STD__LOCALE = null,
@@ -756,30 +770,30 @@ fn makeConfigHeader(
         .HAVE_STRNLEN = 1,
         .HAVE_STRTOL = 1,
         .HAVE_STRTOUL = 1,
-        .HAVE_SYSCONF = 1,
-        .HAVE_SYSCTL = 1,
-        .HAVE_SYSCTLBYNAME = 1,
+        .HAVE_SYSCONF = has(t.os.tag != .windows),
+        .HAVE_SYSCTL = has(t.os.tag != .windows),
+        .HAVE_SYSCTLBYNAME = has(t.os.tag != .windows),
         .HAVE_SYSSGI = null,
         .HAVE_SYS_ATTRIBUTES_H = null,
         .HAVE_SYS_IOGRAPH_H = null,
-        .HAVE_SYS_MMAN_H = 1,
+        .HAVE_SYS_MMAN_H = has(t.os.tag != .windows),
         .HAVE_SYS_PARAM_H = 1,
         .HAVE_SYS_PROCESSOR_H = null,
         .HAVE_SYS_PSTAT_H = null,
-        .HAVE_SYS_RESOURCE_H = 1,
+        .HAVE_SYS_RESOURCE_H = has(t.os.tag != .windows),
         .HAVE_SYS_STAT_H = 1,
-        .HAVE_SYS_SYSCTL_H = 1,
+        .HAVE_SYS_SYSCTL_H = has(t.os.tag != .windows),
         .HAVE_SYS_SYSINFO_H = null,
         .HAVE_SYS_SYSSGI_H = null,
         .HAVE_SYS_SYSTEMCFG_H = null,
-        .HAVE_SYS_TIMES_H = 1,
+        .HAVE_SYS_TIMES_H = has(t.os.tag != .windows),
         .HAVE_SYS_TIME_H = 1,
         .HAVE_SYS_TYPES_H = 1,
-        .HAVE_TIMES = 1,
+        .HAVE_TIMES = has(t.os.tag != .windows),
         .HAVE_UINT_LEAST32_T = 1,
         .HAVE_UNISTD_H = 1,
-        .HAVE_VSNPRINTF = 1,
-        .HOST_DOS64 = null,
+        .HAVE_VSNPRINTF = has(t.os.tag != .windows),
+        .HOST_DOS64 = has(t.os.tag == .windows),
         .LSYM_PREFIX = 1,
         .LT_OBJDIR = 1,
         .PACKAGE = 1,
@@ -814,7 +828,84 @@ fn makeConfigHeader(
         .@"volatile" = null,
     });
 
-    const entry = native_map.get(t.cpu.arch) orelse @panic("support arch");
+    var entry = native_map.get(t.cpu.arch) orelse @panic("support arch");
+
+    if (t.os.tag == .windows) {
+        entry.HAVE_NATIVE_mpn_add_n_sub_n = null;
+        entry.HAVE_NATIVE_mpn_addlsh1_nc = null;
+        entry.HAVE_NATIVE_mpn_addlsh2_nc = null;
+        entry.HAVE_NATIVE_mpn_addlsh_nc = null;
+        entry.HAVE_NATIVE_mpn_addlsh1_n_ip1 = null;
+        entry.HAVE_NATIVE_mpn_addlsh2_n_ip1 = null;
+        entry.HAVE_NATIVE_mpn_addlsh_n_ip1 = null;
+        entry.HAVE_NATIVE_mpn_addlsh1_nc_ip1 = null;
+        entry.HAVE_NATIVE_mpn_addlsh2_nc_ip1 = null;
+        entry.HAVE_NATIVE_mpn_addlsh_nc_ip1 = null;
+        entry.HAVE_NATIVE_mpn_addlsh1_n_ip2 = null;
+        entry.HAVE_NATIVE_mpn_addlsh2_n_ip2 = null;
+        entry.HAVE_NATIVE_mpn_addlsh_n_ip2 = null;
+        entry.HAVE_NATIVE_mpn_addlsh1_nc_ip2 = null;
+        entry.HAVE_NATIVE_mpn_addlsh2_nc_ip2 = null;
+        entry.HAVE_NATIVE_mpn_addlsh_nc_ip2 = null;
+        entry.HAVE_NATIVE_mpn_addmul_1c = null;
+        entry.HAVE_NATIVE_mpn_addmul_3 = null;
+        entry.HAVE_NATIVE_mpn_addmul_4 = null;
+        entry.HAVE_NATIVE_mpn_addmul_5 = null;
+        entry.HAVE_NATIVE_mpn_addmul_6 = null;
+        entry.HAVE_NATIVE_mpn_addmul_7 = null;
+        entry.HAVE_NATIVE_mpn_addmul_8 = null;
+        entry.HAVE_NATIVE_mpn_addmul_2s = null;
+        entry.HAVE_NATIVE_mpn_div_qr_1n_pi1 = null;
+        entry.HAVE_NATIVE_mpn_div_qr_2 = null;
+
+        entry.HAVE_NATIVE_mpn_divexact_by3c = null;
+
+        entry.HAVE_NATIVE_mpn_divrem_1c = null;
+
+        entry.HAVE_NATIVE_mpn_gcd_1 = null;
+
+        entry.HAVE_NATIVE_mpn_gcd_22 = null;
+
+        entry.HAVE_NATIVE_mpn_lshsub_n = null;
+        entry.HAVE_NATIVE_mpn_mod_1 = null;
+
+        entry.HAVE_NATIVE_mpn_mod_1c = null;
+
+        entry.HAVE_NATIVE_mpn_mul_3 = null;
+        entry.HAVE_NATIVE_mpn_mul_4 = null;
+        entry.HAVE_NATIVE_mpn_mul_5 = null;
+        entry.HAVE_NATIVE_mpn_mul_6 = null;
+
+        entry.HAVE_NATIVE_mpn_preinv_mod_1 = null;
+
+        entry.HAVE_NATIVE_mpn_redc_2 = null;
+
+        entry.HAVE_NATIVE_mpn_rsblsh1_nc = null;
+        entry.HAVE_NATIVE_mpn_rsblsh2_nc = null;
+        entry.HAVE_NATIVE_mpn_rsblsh_nc = null;
+
+        entry.HAVE_NATIVE_mpn_sbpi1_bdiv_r = null;
+
+        entry.HAVE_NATIVE_mpn_sqr_diagonal = null;
+
+        entry.HAVE_NATIVE_mpn_sublsh2_n = null;
+        entry.HAVE_NATIVE_mpn_sublsh_n = null;
+        entry.HAVE_NATIVE_mpn_sublsh1_nc = null;
+        entry.HAVE_NATIVE_mpn_sublsh2_nc = null;
+        entry.HAVE_NATIVE_mpn_sublsh_nc = null;
+        entry.HAVE_NATIVE_mpn_sublsh1_n_ip1 = null;
+        entry.HAVE_NATIVE_mpn_sublsh2_n_ip1 = null;
+        entry.HAVE_NATIVE_mpn_sublsh_n_ip1 = null;
+        entry.HAVE_NATIVE_mpn_sublsh1_nc_ip1 = null;
+        entry.HAVE_NATIVE_mpn_sublsh2_nc_ip1 = null;
+        entry.HAVE_NATIVE_mpn_sublsh_nc_ip1 = null;
+        entry.HAVE_NATIVE_mpn_submul_1c = null;
+        entry.HAVE_NATIVE_mpn_tabselect = null;
+        entry.HAVE_NATIVE_mpn_udiv_qrnnd = null;
+        entry.HAVE_NATIVE_mpn_udiv_qrnnd_r = null;
+        entry.HAVE_NATIVE_mpn_umul_ppmm = null;
+        entry.HAVE_NATIVE_mpn_umul_ppmm_r = null;
+    }
     config.addValues(entry);
 
     return config;
